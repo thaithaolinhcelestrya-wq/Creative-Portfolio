@@ -210,14 +210,14 @@ window.SITE = {
             handle: "@celestryabuttom",
             stats: [["22.8K", "followers"], ["889.8K", "likes"], ["88", "following"]],
             bio: "Im learning with yall too. We will learn together.",
-            // the six most-viewed videos on the channel (TikTok "Popular" sort), highest first
+            // the six most-viewed videos posted in 2025-2026 (TikTok "Popular" sort), highest first
             posts: [
-              ["video/6846302279197281537", "top-6846302279197281537.jpg", "402.4K"],
-              ["video/7046647379008687362", "top-7046647379008687362.jpg", "359.4K"],
-              ["video/7211850662437489946", "top-7211850662437489946.jpg", "352.9K"],
               ["video/7635333942102510868", "top-7635333942102510868.jpg", "317.1K"],
               ["video/7624884502174731541", "top-7624884502174731541.jpg", "279.9K"],
-              ["video/7657574623328013588", "top-7657574623328013588.jpg", "273.6K"]
+              ["video/7657574623328013588", "top-7657574623328013588.jpg", "273.6K"],
+              ["video/7636441993773600020", "top-7636441993773600020.jpg", "232K"],
+              ["video/7630779408097447189", "top-7630779408097447189.jpg", "188.2K"],
+              ["video/7641262477883215125", "top-7641262477883215125.jpg", "163.5K"]
             ]
           }
         }
