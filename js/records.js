@@ -280,7 +280,7 @@
     refit = null;
     flight.focus({ preventScroll: true });
   }
-  /* TikTok record: profile card + latest posts, each linking to TikTok */
+  /* TikTok record: profile card + most-viewed videos, each linking to TikTok */
   function tiktokPage(r) {
     const t = r.tiktok;
     return `
