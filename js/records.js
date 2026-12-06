@@ -16,8 +16,10 @@
   /* ---------- fit the fixed design canvas to the window ---------- */
   let K = 1;
   function fit() {
-    // leave room around the panel so the loose records and pills are all in view
-    K = Math.min(1.15, innerWidth / 1400, (innerHeight - 50) / 890);
+    // fill the screen, leaving an even margin on every side just wide enough to clear the "← Neighborhood" link
+    const back = document.querySelector(".back");
+    const m = back ? back.getBoundingClientRect().bottom + 10 : 64;
+    K = Math.min((innerWidth - 2 * m) / 1200, (innerHeight - 2 * m) / 740);
     document.documentElement.style.setProperty("--k", K);
   }
   fit();

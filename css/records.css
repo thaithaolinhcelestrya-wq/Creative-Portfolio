@@ -30,7 +30,7 @@
 
 
 /* ---------- design canvas, scaled to the window ---------- */
-.fit { position: fixed; left: 50%; top: calc(50% + 22px); width: 1200px; height: 740px;
+.fit { position: fixed; left: 50%; top: 50%; width: 1200px; height: 740px;
   transform: translate(-50%, -50%) scale(var(--k)); }
 .panel {
   position: absolute; inset: 0; border-radius: 48px;
