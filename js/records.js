@@ -47,10 +47,10 @@
     (v.includes("v-tiktok") && r && r.image ? `<i class="label" style="background-image:url('${r.image}')"></i>` : "");
 
   /* free jazz — Kevin MacLeod (incompetech.com), CC BY 4.0 */
-  // big-band / Sinatra-style picks: trumpets, saxes, trombones, strings
+  // "City of Stars" mood: soft piano, jazz waltz / slow swing, strings and a touch of brass
   const MUSIC = {
-    "du-huy": ["In Your Arms"], "ngo": ["Night on the Docks – Trumpet"], "ngan-ban": ["Hot Swing"], "aluisio": ["Crinoline Dreams"],
-    "ceibonk": ["Sweeter Vermouth"], "personal": ["Long Stroll"], "tiktok": ["Vegas Glitz"]
+    "du-huy": ["Devonshire Waltz Moderato"], "ngo": ["Crossing the Divide"], "ngan-ban": ["Starting Out Waltz Allegretto"], "aluisio": ["Crinoline Dreams"],
+    "ceibonk": ["Poppers and Prosecco"], "personal": ["Valse Gymnopedie"], "tiktok": ["Reunited"]
   };
   const audio = new Audio();
   audio.loop = true; audio.preload = "none"; audio.volume = .55;

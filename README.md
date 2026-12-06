@@ -52,13 +52,13 @@ licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org
 
 | Record | Track |
 | --- | --- |
-| Du Huy | In Your Arms |
-| Ngõ | Night on the Docks – Trumpet |
-| Ngăn Bàn | Hot Swing |
+| Du Huy | Devonshire Waltz Moderato |
+| Ngõ | Crossing the Divide |
+| Ngăn Bàn | Starting Out Waltz Allegretto |
 | Aluisio | Crinoline Dreams |
-| Ceibonk | Sweeter Vermouth |
-| Personal | Long Stroll |
-| TikTok | Vegas Glitz |
+| Ceibonk | Poppers and Prosecco |
+| Personal | Valse Gymnopedie |
+| TikTok | Reunited |
 
 To change a track, replace `assets/music/<record-id>.mp3` and update the `MUSIC` map in `js/records.js`.
 TikTok profile photo and post covers live in `assets/tiktok/`; the posts list is in `js/content.js` (spot `tiktok`).
