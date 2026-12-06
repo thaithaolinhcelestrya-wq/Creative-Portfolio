@@ -44,8 +44,8 @@
 
   /* free jazz — Kevin MacLeod (incompetech.com), CC BY 4.0 */
   const MUSIC = {
-    "du-huy": ["Bossa Antigua"], "ngo": ["Night on the Docks – Sax"], "ngan-ban": ["Hep Cats"], "aluisio": ["Smooth Lovin"],
-    "ceibonk": ["Backbay Lounge"], "personal": ["Lobby Time"], "tiktok": ["Off to Osaka"]
+    "du-huy": ["Bossa Antigua"], "ngo": ["Night on the Docks – Sax"], "ngan-ban": ["Cool Vibes"], "aluisio": ["Smooth Lovin"],
+    "ceibonk": ["Backbay Lounge"], "personal": ["Vibing Over Venus"], "tiktok": ["Airport Lounge"]
   };
   const audio = new Audio();
   audio.loop = true; audio.preload = "none"; audio.volume = .55;
@@ -170,7 +170,7 @@
   async function eject() {
     if (current === null) return;
     deck.classList.remove("playing", "armed", "ready");
-    audio.pause();
+    audio.pause(); spinning = false; $("#startstop").setAttribute("aria-pressed", "false");
     await wait(520);
     flight.classList.add("lift");
     await wait(380);
@@ -215,19 +215,26 @@
     await wait(800);
     deck.classList.add("playing", "ready");
     playMusic(r);
-    spinning = true;
+    spinning = true; ss.setAttribute("aria-pressed", "true");
     busy = false;
   }
 
   flight.addEventListener("click", () => { if (current !== null && !busy) openPop(current); });
   $("#openCta").addEventListener("click", () => { if (current !== null && !busy) openPop(current); });
 
-  $("#startstop").addEventListener("click", () => {
-    if (current === null) { choose(list[Math.round(pos)]); return; }
-    spinning = !spinning;
-    if (spinning) audio.play().catch(() => {}); else audio.pause();
-    deck.classList.toggle("playing", spinning);
-    deck.classList.toggle("armed", spinning);
+  // start · stop: starts or stops the music (and the spin). With no record on, it plays the one in front.
+  const ss = $("#startstop");
+  function setSpin(on) {
+    spinning = on;
+    if (on) { audio.playbackRate = rate; audio.play().catch(() => {}); } else audio.pause();
+    deck.classList.toggle("playing", on);
+    deck.classList.toggle("armed", on);
+    ss.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  ss.addEventListener("click", () => {
+    if (busy) return;
+    if (current === null) { const k = Math.max(0, Math.min(list.length - 1, Math.round(target))); play(list[k]); return; }
+    setSpin(audio.paused);
   });
 
   /* pitch slider: drag the knob to change the speed */

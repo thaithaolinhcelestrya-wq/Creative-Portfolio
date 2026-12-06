@@ -54,11 +54,11 @@ licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org
 | --- | --- |
 | Du Huy | Bossa Antigua |
 | Ngõ | Night on the Docks – Sax |
-| Ngăn Bàn | Hep Cats |
+| Ngăn Bàn | Cool Vibes |
 | Aluisio | Smooth Lovin |
 | Ceibonk | Backbay Lounge |
-| Personal | Lobby Time |
-| TikTok | Off to Osaka |
+| Personal | Vibing Over Venus |
+| TikTok | Airport Lounge |
 
 To change a track, replace `assets/music/<record-id>.mp3` and update the `MUSIC` map in `js/records.js`.
 TikTok profile photo and post covers live in `assets/tiktok/`; the posts list is in `js/content.js` (spot `tiktok`).
