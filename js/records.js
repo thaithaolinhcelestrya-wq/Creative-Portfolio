@@ -16,7 +16,8 @@
   /* ---------- fit the fixed design canvas to the window ---------- */
   let K = 1;
   function fit() {
-    K = Math.min(innerWidth / 1320, (innerHeight - 40) / 860);
+    // leave room around the panel so the loose records and pills are all in view
+    K = Math.min(1.15, innerWidth / 1400, (innerHeight - 50) / 890);
     document.documentElement.style.setProperty("--k", K);
   }
   fit();
