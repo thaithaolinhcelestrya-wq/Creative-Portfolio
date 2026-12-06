@@ -47,9 +47,10 @@
     (v.includes("v-tiktok") && r && r.image ? `<i class="label" style="background-image:url('${r.image}')"></i>` : "");
 
   /* free jazz — Kevin MacLeod (incompetech.com), CC BY 4.0 */
+  // big-band / Sinatra-style picks: trumpets, saxes, trombones, strings
   const MUSIC = {
-    "du-huy": ["Bossa Antigua"], "ngo": ["Night on the Docks – Sax"], "ngan-ban": ["Cool Vibes"], "aluisio": ["Smooth Lovin"],
-    "ceibonk": ["Backbay Lounge"], "personal": ["Vibing Over Venus"], "tiktok": ["Airport Lounge"]
+    "du-huy": ["In Your Arms"], "ngo": ["Night on the Docks – Trumpet"], "ngan-ban": ["Hot Swing"], "aluisio": ["Crinoline Dreams"],
+    "ceibonk": ["Sweeter Vermouth"], "personal": ["Long Stroll"], "tiktok": ["Vegas Glitz"]
   };
   const audio = new Audio();
   audio.loop = true; audio.preload = "none"; audio.volume = .55;

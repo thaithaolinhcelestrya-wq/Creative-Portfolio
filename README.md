@@ -52,13 +52,13 @@ licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org
 
 | Record | Track |
 | --- | --- |
-| Du Huy | Bossa Antigua |
-| Ngõ | Night on the Docks – Sax |
-| Ngăn Bàn | Cool Vibes |
-| Aluisio | Smooth Lovin |
-| Ceibonk | Backbay Lounge |
-| Personal | Vibing Over Venus |
-| TikTok | Airport Lounge |
+| Du Huy | In Your Arms |
+| Ngõ | Night on the Docks – Trumpet |
+| Ngăn Bàn | Hot Swing |
+| Aluisio | Crinoline Dreams |
+| Ceibonk | Sweeter Vermouth |
+| Personal | Long Stroll |
+| TikTok | Vegas Glitz |
 
 To change a track, replace `assets/music/<record-id>.mp3` and update the `MUSIC` map in `js/records.js`.
 TikTok profile photo and post covers live in `assets/tiktok/`; the posts list is in `js/content.js` (spot `tiktok`).
