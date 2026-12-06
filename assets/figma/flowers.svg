@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+  <!-- tiny five-petal flowers, embossed: light edge top-left, soft shadow bottom-right -->
+  <defs>
+    <g id="f">
+      <circle cx="0" cy="-1.7" r="1.25"/><circle cx="1.62" cy="-.53" r="1.25"/><circle cx="1" cy="1.38" r="1.25"/>
+      <circle cx="-1" cy="1.38" r="1.25"/><circle cx="-1.62" cy="-.53" r="1.25"/>
+    </g>
+    <g id="bloom">
+      <use xlink:href="#f" fill="#254327" opacity=".16" transform="translate(.32 .32)"/>
+      <use xlink:href="#f" fill="#fff" opacity=".85" transform="translate(-.28 -.28)"/>
+      <use xlink:href="#f" fill="#fff" opacity=".32"/>
+      <circle r=".75" fill="#FFFDB0" opacity=".9"/>
+      <circle r=".75" fill="#254327" opacity=".12" transform="translate(.2 .2)"/>
+    </g>
+  </defs>
+  <use xlink:href="#bloom" transform="translate(50 14) rotate(10) scale(1.1)"/>
+  <use xlink:href="#bloom" transform="translate(76 24) rotate(40) scale(.8)"/>
+  <use xlink:href="#bloom" transform="translate(84 52) rotate(-20) scale(1.2)"/>
+  <use xlink:href="#bloom" transform="translate(72 79) rotate(25) scale(.9)"/>
+  <use xlink:href="#bloom" transform="translate(45 87) rotate(-12) scale(1.15)"/>
+  <use xlink:href="#bloom" transform="translate(21 75) rotate(30) scale(.8)"/>
+  <use xlink:href="#bloom" transform="translate(13 47) rotate(-35) scale(1.05)"/>
+  <use xlink:href="#bloom" transform="translate(25 21) rotate(18) scale(.85)"/>
+  <use xlink:href="#bloom" transform="translate(63 33) rotate(5) scale(.55)"/>
+  <use xlink:href="#bloom" transform="translate(33 64) rotate(-8) scale(.6)"/>
+  <use xlink:href="#bloom" transform="translate(62 66) rotate(50) scale(.5)"/>
+  <use xlink:href="#bloom" transform="translate(32 36) rotate(-40) scale(.5)"/>
+</svg>

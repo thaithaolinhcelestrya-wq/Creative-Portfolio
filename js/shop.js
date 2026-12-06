@@ -78,7 +78,7 @@
     stops = [0];
     chapters.forEach((c, i) => stops.push(spacing * (i + 1)));
     const travel = stops[stops.length - 1];
-    segLen = Math.max(1200, vh * 2);
+    segLen = Math.max(760, vh * 1.05);
     track.style.height = (segLen * (stops.length - 1) + segLen * .7 + vh) + "px";
 
     wall.innerHTML = ""; back.innerHTML = ""; front.innerHTML = "";
@@ -190,7 +190,13 @@
   }
 
   let openK = -1, token = 0;
-  const T_OPEN = reduce ? 0 : 900, T_CLOSE = reduce ? 0 : 1500, T_HIDE = reduce ? 0 : 700;
+  const T_OPEN = reduce ? 0 : 280, T_CLOSE = reduce ? 0 : 520, T_HIDE = reduce ? 0 : 260;
+  // Only the first book opens by itself; the others wait for a click.
+  const pick = $("#pick"), pickName = $("#pickName");
+  let wanted = -1, atBook = -1;
+  function openBook(k) { wanted = k; update(); }
+  pick.addEventListener("click", () => { if (atBook !== -1) openBook(atBook); });
+  stage.addEventListener("click", () => { if (atBook !== -1 && openK === -1) openBook(atBook); });
 
   function setBook(k) {
     if (k === openK) return;
@@ -240,7 +246,14 @@
     const near = Math.round(cam / spacing) - 1;
     feats.forEach((f, i) => f.classList.toggle("near", i === near && r.stop === -1));
 
-    const k = jumpTarget !== null ? -1 : (r.stop >= 1 ? r.stop - 1 : -1);
+    atBook = jumpTarget !== null ? -1 : (r.stop >= 1 ? r.stop - 1 : -1);
+    if (atBook !== wanted && atBook !== -1 && wanted !== -1 && wanted !== atBook) wanted = -1;
+    if (atBook === -1 && jumpTarget === null) wanted = -1;
+    const k = atBook !== -1 && (atBook === 0 || wanted === atBook) ? atBook : -1;
+    feats.forEach((f, i) => f.classList.toggle("ready", i === atBook && k === -1));
+    stage.classList.toggle("picking", atBook !== -1 && k === -1);
+    pick.hidden = !(atBook !== -1 && k === -1);
+    if (!pick.hidden) pickName.textContent = chapters[atBook].spine;
     setBook(k);
   }
   const onScroll = () => update();
@@ -285,7 +298,7 @@
   chapters.forEach((c, i) => {
     const li = document.createElement("li");
     li.innerHTML = `<button type="button" aria-current="false">${String(i + 1).padStart(2, "0")} ${c.spine}</button>`;
-    li.firstChild.addEventListener("click", () => jumpTo(i + 1));
+    li.firstChild.addEventListener("click", () => { wanted = i; jumpTo(i + 1); });
     index.appendChild(li);
   });
   const plain = $("#plain");
@@ -313,6 +326,7 @@
   addEventListener("keydown", (e) => {
     if (e.target.closest && e.target.closest("input,textarea")) return;
     const cur = Math.round(scrollY / segLen);
+    if (e.key === "Enter" && atBook !== -1 && openK === -1) { e.preventDefault(); openBook(atBook); return; }
     if (e.key === "ArrowRight") { e.preventDefault(); jumpTo(Math.min(stops.length - 1, cur + 1)); }
     if (e.key === "ArrowLeft") { e.preventDefault(); jumpTo(Math.max(0, cur - 1)); }
   });

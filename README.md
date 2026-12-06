@@ -44,3 +44,21 @@ js/shop.js      bookshop scroll + book animation
 js/work.js      district maps + project cards
 assets/         favicon, work images
 ```
+
+## Music credits
+
+Each record in the Record Room plays a track by Kevin MacLeod (incompetech.com),
+licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+| Record | Track |
+| --- | --- |
+| Du Huy | Bossa Antigua |
+| Ngõ | Night on the Docks – Sax |
+| Ngăn Bàn | Hep Cats |
+| Aluisio | Smooth Lovin |
+| Ceibonk | Backbay Lounge |
+| Personal | Lobby Time |
+| TikTok | Off to Osaka |
+
+To change a track, replace `assets/music/<record-id>.mp3` and update the `MUSIC` map in `js/records.js`.
+TikTok profile photo and post covers live in `assets/tiktok/`; the posts list is in `js/content.js` (spot `tiktok`).

@@ -11,7 +11,7 @@ window.SITE = {
   email: "thaithaolinh666@gmail.com",
   socials: [
     { label: "Instagram", handle: "@celestrya_ceik", url: "https://www.instagram.com/celestrya_ceik" },
-    { label: "TikTok", handle: "@celstryabuttom", url: "https://www.tiktok.com/@celstryabuttom" }
+    { label: "TikTok", handle: "@celestryabuttom", url: "https://www.tiktok.com/@celestryabuttom" }
   ],
 
   /* Software / tools you use. Leave empty to hide the line in the Toolkit book.
@@ -75,7 +75,7 @@ window.SITE = {
           <dt>Media Team</dt><dd><b>Marie Curie Dance Club</b> — invitations and stage visuals for the musical <i>Ngõ</i>.</dd>
           <dt>Founder</dt><dd><b>Ceibonk</b> — secondhand closet sourcing quality clothes from households.</dd>
           <dt>Illustrator</dt><dd><b>Aluisio</b> — art for equality; 3rd prize, Aecesco competition.</dd>
-          <dt>Content creator</dt><dd><b>@celstryabuttom</b> — 23k followers on TikTok.</dd>
+          <dt>Content creator</dt><dd><b>@celestryabuttom</b> — 23k followers on TikTok.</dd>
         </dl>`
     },
     {
@@ -107,7 +107,7 @@ window.SITE = {
           <div><b>7+</b><span>projects led or co-led</span></div>
           <div><b>41.4k</b><span>followers across projects</span></div>
           <div><b>23k</b><span>TikTok followers</span></div>
-          <div><b>616k</b><span>likes on TikTok</span></div>
+          <div><b>890k</b><span>likes on TikTok</span></div>
         </div>`,
       right: `
         <h3>Recognition</h3>
@@ -195,9 +195,33 @@ window.SITE = {
           id: "personal", title: "Personal", role: "Photographer · painter · content creator",
           image: "assets/work/portraits-1.jpg",
           gallery: ["assets/work/portraits-1.jpg", "assets/work/portraits-2.jpg", "assets/work/aluisio-0.jpg"],
-          blurb: "Portraits, travel, painting, product video and my TikTok channel.",
-          facts: ["Portraits", "China & Japan", "Makxim video", "TikTok · 23k followers"],
-          tags: ["Portrait", "Travel", "Painting", "Video", "TikTok"]
+          blurb: "Portraits, travel, painting and product video.",
+          facts: ["Portraits", "China & Japan", "Makxim video"],
+          tags: ["Portrait", "Travel", "Painting", "Video"]
+        },
+        {
+          id: "tiktok", title: "Celestrya is the old Tôm", role: "Content creator · @celestryabuttom",
+          image: "assets/tiktok/avatar.jpg",
+          blurb: "Late-night talks, songs and books. I'm learning with y'all too.",
+          facts: ["22.8k followers", "889.8k likes"],
+          tags: ["TikTok", "Short-form", "Community"],
+          tiktok: {
+            url: "https://www.tiktok.com/@celestryabuttom",
+            handle: "@celestryabuttom",
+            stats: [["22.8K", "followers"], ["889.8K", "likes"], ["88", "following"]],
+            bio: "Im learning with yall too. We will learn together.",
+            posts: [
+              ["video/7712134643058871559", "7712134643058871559.avif", "795"],
+              ["video/7702456645082680584", "", "368"],
+              ["photo/7662734085940415764", "7662734085940415764.jpg", "7.9K"],
+              ["video/7657574623328013588", "7657574623328013588.avif", "273.6K"],
+              ["video/7652696046643989780", "7652696046643989780.avif", "13.5K"],
+              ["video/7652352859031276820", "7652352859031276820.avif", "5K"],
+              ["video/7647643506130898197", "7647643506130898197.avif", "12.1K"],
+              ["video/7644951092937116948", "7644951092937116948.avif", "78.6K"],
+              ["video/7644629836081810709", "7644629836081810709.avif", "26.6K"]
+            ]
+          }
         }
       ]
     }

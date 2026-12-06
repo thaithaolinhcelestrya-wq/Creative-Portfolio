@@ -18,10 +18,11 @@
   <div class="glows" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
 
   <a href="index.html" class="back mono" data-go>← Neighborhood</a>
-  <h1 class="script title">The Record Room</h1>
 
   <main class="fit" id="fit">
+    <div class="strays back-strays" id="straysBack" aria-hidden="true"></div>
     <div class="panel" id="panel">
+      <h1 class="script engraved">The Record Room</h1>
       <!-- left: vertical crate of album covers -->
       <section class="crate" id="crate" aria-label="Albums — one per project. Scroll to browse."></section>
 
@@ -31,7 +32,7 @@
           <div class="strobe"></div>
           <div class="mat"></div>
           <button type="button" class="flight" id="flight" aria-label="Open this record's work">
-            <img class="spin" src="assets/figma/disc.svg" alt="">
+            <span class="spin vinyl v-glass" id="spin"></span>
             <span class="face">
               <span class="t script" id="discTitle"></span>
               <span class="d" id="discLine"></span>
@@ -41,19 +42,22 @@
           <div class="spindle"></div>
         </div>
         <svg class="arm" id="arm" viewBox="0 0 120 360" aria-hidden="true">
-          <circle cx="60" cy="46" r="34" fill="#F7FBE6" stroke="#fff" stroke-width="3"/>
+          <circle cx="60" cy="46" r="34" fill="#F7FBE6"/>
           <circle cx="60" cy="46" r="20" fill="#2E3B1E"/>
           <circle cx="60" cy="46" r="8" fill="#C6D966"/>
           <path d="M60 46 L60 280 L36 330" stroke="#F7FBE6" stroke-width="9" stroke-linecap="round" fill="none"/>
           <rect x="20" y="318" width="34" height="26" rx="6" fill="#2E3B1E" transform="rotate(30 37 331)"/>
         </svg>
+        <button type="button" class="open-cta" id="openCta">Open the work <span aria-hidden="true">↗</span></button>
         <button type="button" class="startstop mono" id="startstop">start · stop</button>
         <div class="pitch" aria-hidden="true"><span id="knob"></span></div>
+        <p class="credit mono" id="credit" aria-live="polite"></p>
       </div>
 
       <!-- bottom: three pill buttons (filters) -->
       <nav class="pills" id="pills" aria-label="Filter albums"></nav>
     </div>
+    <div class="strays front-strays" id="straysFront" aria-hidden="true"></div>
   </main>
 
   <!-- pop-up with the works -->
@@ -67,6 +71,7 @@
   <script src="js/content.js"></script>
   <script src="js/common.js"></script>
   <script src="js/layouts.js"></script>
+  <script src="js/texts.js"></script>
   <script src="js/records.js"></script>
 </body>
 </html>

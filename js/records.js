@@ -30,17 +30,67 @@
   const all = [];
   Object.entries(S.districts).forEach(([dk, d]) => d.spots.forEach((sp) => all.push(Object.assign({ dk, dsub: d.sub }, sp))));
 
+  /* every record gets its own disc style, in the Figma palette */
+  const DISC = {
+    "du-huy": "v-glass bloom", "ngo": "v-swirl", "ngan-ban": "v-lime", "aluisio": "v-pink bloom",
+    "ceibonk": "v-marble bloom", "personal": "v-split", "tiktok": "v-tiktok"
+  };
+  const VARIANTS = ["v-glass", "v-swirl", "v-lime", "v-split", "v-forest", "v-marble", "v-rings", "v-pink"];
+  const variantOf = (i) => DISC[all[i].id] || VARIANTS[i % VARIANTS.length];
+  const nameOf = (r) => (r.tiktok ? "TikTok" : short(r.title));
+  // inside of a disc: tiny embossed flowers, or the TikTok avatar as the centre label
+  const discInner = (v, r) => (v.includes("bloom") ? `<i class="flowers"></i>` : "") +
+    (v.includes("v-tiktok") && r && r.image ? `<i class="label" style="background-image:url('${r.image}')"></i>` : "");
+
+  /* free jazz — Kevin MacLeod (incompetech.com), CC BY 4.0 */
+  const MUSIC = {
+    "du-huy": ["Bossa Antigua"], "ngo": ["Night on the Docks – Sax"], "ngan-ban": ["Hep Cats"], "aluisio": ["Smooth Lovin"],
+    "ceibonk": ["Backbay Lounge"], "personal": ["Lobby Time"], "tiktok": ["Off to Osaka"]
+  };
+  const audio = new Audio();
+  audio.loop = true; audio.preload = "none"; audio.volume = .55;
+  let rate = 1;
+  function playMusic(r) {
+    const m = MUSIC[r.id];
+    const credit = $("#credit");
+    if (!m) { audio.pause(); credit.textContent = ""; return; }
+    audio.src = `assets/music/${r.id}.mp3`;
+    audio.playbackRate = rate;
+    audio.play().catch(() => {});
+    credit.innerHTML = `♪ “${esc(m[0])}” — Kevin MacLeod · incompetech.com · CC BY 4.0`;
+  }
+
+  /* loose records lying around the turntable (some behind the glass, some in front) */
+  const STRAYS = [
+    // [layer, left, top, size, tiltX, rotZ, variant, float-delay]
+    ["back", -150, -70, 260, 58, -18, "v-pink bloom", 0],
+    ["back", 1010, -110, 300, 62, 24, "v-lime", 1.2],
+    ["back", 1120, 420, 280, 50, -30, "v-lime bloom", 2.1],
+    ["back", -120, 520, 240, 64, 12, "v-rings", .6],
+    ["back", 560, 650, 220, 66, 40, "v-forest", 1.7],
+    ["front", 1150, -50, 150, 48, -14, "v-split", .9],
+    ["front", 1160, 610, 170, 58, 22, "v-marble bloom", 2.6],
+    ["front", 380, -60, 120, 52, 30, "v-glass", 1.4]
+  ];
+  STRAYS.forEach(([layer, x, y, s, tx, rz, v, d]) => {
+    const w = document.createElement("span");
+    w.className = "stray";
+    w.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;--tx:${tx}deg;--rz:${rz}deg;animation-delay:-${d}s`;
+    w.innerHTML = `<span class="vinyl ${v}">${discInner(v)}</span>`;
+    $(layer === "back" ? "#straysBack" : "#straysFront").appendChild(w);
+  });
+
   const albums = all.map((r, i) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "album";
     b.setAttribute("aria-label", `${r.title}. Play this record`);
     b.innerHTML = `
-      <img class="peek" src="assets/figma/disc.svg" alt="">
+      <span class="peek vinyl ${variantOf(i)}">${discInner(variantOf(i), r)}</span>
       <span class="cover${r.image ? "" : " blank"}">
         ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : ""}
         <span class="glass"></span>
-        <span class="name script">${esc(short(r.title))}</span>
+        <span class="name script">${esc(nameOf(r))}</span>
       </span>`;
     const ci = b.querySelector(".cover img");
     if (ci) ci.addEventListener("error", () => { ci.remove(); b.querySelector(".cover").classList.add("blank"); });
@@ -75,13 +125,13 @@
       if (k < 0) { el.classList.add("gone"); el.tabIndex = -1; return; }
       el.classList.remove("gone");
       const d = k - pos, ad = Math.abs(d), sg = Math.sign(d);
-      const y = d * 118 + sg * Math.min(ad, 1) * 64;
+      const y = d * 100 + sg * Math.min(ad, 1) * 56;
       const s = 1 - Math.min(ad, 3) * .17;
       const x = (k % 2 ? 18 : -14) * Math.min(ad, 1);
       const rot = (k % 3 - 1) * 4 * Math.min(ad, 1);
       el.style.transform = `translate(${x}px, ${y}px) scale(${s}) rotate(${rot}deg)`;
       el.style.zIndex = String(100 - Math.round(ad * 10));
-      el.style.opacity = ad > 3.2 ? "0" : String(1 - Math.max(0, ad - 2) * .6);
+      el.style.opacity = ad > 2.6 ? "0" : String(1 - Math.max(0, ad - 1.6) * .9);
       el.classList.toggle("center", ad < .5);
       el.tabIndex = ad < .5 ? 0 : -1;
     });
@@ -119,7 +169,8 @@
 
   async function eject() {
     if (current === null) return;
-    deck.classList.remove("playing", "armed");
+    deck.classList.remove("playing", "armed", "ready");
+    audio.pause();
     await wait(520);
     flight.classList.add("lift");
     await wait(380);
@@ -135,11 +186,14 @@
     await eject();
     const r = all[i], al = albums[i];
     current = i;
-    $("#discTitle").textContent = short(r.title);
+    $("#discTitle").textContent = nameOf(r);
     $("#discLine").textContent = r.blurb;
-    // 1. the sleeve opens, the record slides out
+    $("#spin").className = "spin vinyl " + variantOf(i);
+    $("#spin").innerHTML = discInner(variantOf(i), r);
+    deck.dataset.v = variantOf(i);
+    // 1. the record slides all the way out of its sleeve (still behind nothing but air)
     al.classList.add("open");
-    await wait(700);
+    await wait(950);
     // 2. the record flies to the platter (FLIP; the panel is scaled by K)
     const src = al.querySelector(".peek").getBoundingClientRect();
     flight.style.transition = "none";
@@ -147,27 +201,31 @@
     const dst = flight.getBoundingClientRect();
     const dx = (src.left + src.width / 2 - (dst.left + dst.width / 2)) / K;
     const dy = (src.top + src.height / 2 - (dst.top + dst.height / 2)) / K;
-    flight.style.transform = `translate(${dx}px, ${dy}px) scale(${src.width / dst.width}) rotate(-140deg)`;
+    flight.style.transform = `translate(${dx}px, ${dy}px) scale(${src.width / dst.width})`;
     flight.style.opacity = "1";
     al.classList.add("taken");
     void flight.offsetWidth;
-    flight.style.transition = reduce ? "none" : "transform 1.05s cubic-bezier(.55, 0, .2, 1)";
+    // 2. …and travels straight onto the platter
+    flight.style.transition = reduce ? "none" : "transform 1.1s cubic-bezier(.45, 0, .2, 1)";
     flight.style.transform = "none";
-    await wait(1050);
+    await wait(1100);
     deck.classList.add("loaded");
     // 3. needle drop, spin
     deck.classList.add("armed");
     await wait(800);
-    deck.classList.add("playing");
+    deck.classList.add("playing", "ready");
+    playMusic(r);
     spinning = true;
     busy = false;
   }
 
   flight.addEventListener("click", () => { if (current !== null && !busy) openPop(current); });
+  $("#openCta").addEventListener("click", () => { if (current !== null && !busy) openPop(current); });
 
   $("#startstop").addEventListener("click", () => {
     if (current === null) { choose(list[Math.round(pos)]); return; }
     spinning = !spinning;
+    if (spinning) audio.play().catch(() => {}); else audio.pause();
     deck.classList.toggle("playing", spinning);
     deck.classList.toggle("armed", spinning);
   });
@@ -180,6 +238,7 @@
     const t = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
     knob.style.top = t * 100 + "%";
     deck.style.setProperty("--spin", (1.2 + t * 3.2).toFixed(2) + "s");
+    rate = 1.12 - t * .24; audio.playbackRate = rate;
   }
   pitch.addEventListener("pointerdown", (e) => { dragging = true; pitch.setPointerCapture(e.pointerId); setPitch(e.clientY); });
   pitch.addEventListener("pointermove", (e) => { if (dragging) setPitch(e.clientY); });
@@ -193,14 +252,15 @@
     popBody.innerHTML = `
       <header class="sheet-head">
         <p class="mono kick">${esc(r.dsub)} · ${esc(r.role)}${r.year ? " · " + esc(r.year) : ""}</p>
-        <h2 id="popTitle" class="script">${esc(short(r.title))}</h2>
+        <h2 id="popTitle" class="script">${esc(r.tiktok ? r.title : short(r.title))}</h2>
         <p class="line">${esc(r.blurb)}</p>
         ${r.facts && r.facts.length ? `<ul class="points">${r.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       </header>
       <div class="collage" id="collage"></div>`;
     pop.hidden = false;
     const host = $("#collage");
-    if (pages && window.renderLayout) refit = window.renderLayout(pages, host);
+    if (r.tiktok) { refit = null; host.innerHTML = tiktokPage(r); }
+    else if (pages && window.renderLayout) refit = window.renderLayout(pages, host, (window.TEXTS || {})[r.id]);
     else {
       refit = null;
       host.classList.add("simple");
@@ -220,11 +280,56 @@
     refit = null;
     flight.focus({ preventScroll: true });
   }
+  /* TikTok record: profile card + latest posts, each linking to TikTok */
+  function tiktokPage(r) {
+    const t = r.tiktok;
+    return `
+      <a class="tt-card" href="${esc(t.url)}" target="_blank" rel="noopener">
+        <img class="tt-av" src="${esc(r.image)}" alt="">
+        <span class="tt-who"><b>${esc(t.handle)}</b><span>${esc(r.title)}</span></span>
+        <span class="tt-stats">${t.stats.map(([n, l]) => `<span><b>${esc(n)}</b>${esc(l)}</span>`).join("")}</span>
+        <span class="tt-bio">${esc(t.bio)}</span>
+        <span class="tt-go mono">Open on TikTok ↗</span>
+      </a>
+      <div class="tt-grid">${t.posts.map(([path, img, views]) => `
+        <a class="tt-post" href="${esc(t.url)}/${esc(path)}" target="_blank" rel="noopener" aria-label="Watch on TikTok">
+          ${img ? `<img src="assets/tiktok/${esc(img)}" alt="" loading="lazy">` : `<span class="tt-blank"></span>`}
+          <span class="tt-views mono">▶ ${esc(views)}</span>
+        </a>`).join("")}</div>`;
+  }
+
+  /* zoom an image from the sheet */
+  let zoomEl = null;
+  function openZoom(src) {
+    zoomEl = document.createElement("div");
+    zoomEl.className = "zoom";
+    zoomEl.setAttribute("role", "dialog");
+    zoomEl.setAttribute("aria-label", "Zoomed image");
+    zoomEl.innerHTML = `<figure><img src="${esc(src)}" alt=""><button type="button" class="zx" aria-label="Close zoom">×</button></figure>`;
+    document.body.appendChild(zoomEl);
+    void zoomEl.offsetWidth; zoomEl.classList.add("in");
+    zoomEl.addEventListener("click", (e) => { if (e.target === zoomEl || e.target.closest(".zx") || e.target.tagName === "IMG") closeZoom(); });
+    zoomEl.querySelector(".zx").focus({ preventScroll: true });
+  }
+  function closeZoom() {
+    if (!zoomEl) return;
+    const z = zoomEl; zoomEl = null;
+    z.classList.remove("in");
+    setTimeout(() => z.remove(), 300);
+  }
+  popBody.addEventListener("click", (e) => {
+    const it = e.target.closest(".collage-item, .collage.simple img");
+    if (!it) return;
+    const img = it.tagName === "IMG" ? it : it.querySelector("img");
+    if (img) openZoom(img.getAttribute("src"));
+  });
+
   $("#popClose").addEventListener("click", closePop);
   pop.addEventListener("click", (e) => { if (e.target === pop) closePop(); });
 
   /* ---------- keys & resize ---------- */
   addEventListener("keydown", (e) => {
+    if (zoomEl) { if (e.key === "Escape") closeZoom(); return; }
     if (!pop.hidden) { if (e.key === "Escape") closePop(); return; }
     const c = Math.round(target);
     if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); go(c + 1); }
