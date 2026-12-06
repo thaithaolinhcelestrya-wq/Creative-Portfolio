@@ -71,12 +71,12 @@ body.page-map, body.page-work { overflow: hidden; height: 100vh; height: 100dvh;
 .house:hover .lift, .house:focus-visible .lift, .house.hot .lift { transform: translateY(-12px); }
 .house:hover .shadow, .house:focus-visible .shadow, .house.hot .shadow { opacity: .38; transform: translate(6px, 6px); }
 .label-bg { transition: fill .2s; }
-.house:hover .label-bg, .house:focus-visible .label-bg, .house.hot .label-bg { fill: #E6C463; }
+.house:hover .label-bg, .house:focus-visible .label-bg, .house.hot .label-bg { fill: #C6D966; }
 .house:focus-visible .label-bg { stroke-dasharray: 4 3; stroke-width: 2.4; }
-.label-text { font-size: 16px; fill: #3E2716; }
-.label-n { font-family: "DM Mono", monospace; font-size: 13px; fill: #8A5A35; }
+.label-text { font-size: 16px; fill: #254327; }
+.label-n { font-family: "DM Mono", monospace; font-size: 13px; fill: #6E7A35; }
 .label-s { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 17px; }
-.roof-sign { font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: 2px; fill: #3E2716; }
+.roof-sign { font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: 2px; fill: #254327; }
 
 .bird .bird-body { animation: bob 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes bob { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-12deg); } 86% { transform: rotate(4deg); } }

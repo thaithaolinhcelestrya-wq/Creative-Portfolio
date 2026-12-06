@@ -45,7 +45,7 @@
   // trees (behind houses)
   const trees = el("g", null, svg);
   [[90, 140, 46], [205, 70, 36], [650, 110, 52], [690, 300, 38], [640, 400, 26], [985, 120, 44], [1010, 330, 32],
-   [1330, 380, 34], [1560, 620, 44], [1460, 880, 52], [1010, 880, 46], [950, 660, 30], [70, 870, 50],
+   [1330, 380, 34], [1580, 560, 26], [1460, 900, 46], [1010, 880, 46], [900, 660, 28], [70, 870, 50],
    [370, 920, 36], [130, 420, 34], [880, 960, 38], [1560, 60, 30], [1240, 70, 26]]
     .forEach(([x, y, r]) => S.tree(trees, x, y, r, rand));
 
@@ -54,7 +54,8 @@
   const defsH = [
     { id: "bookshop", x: 420, y: 250, w: 280, d: 120, h: 64, roof: C.brown, roofLight: C.cocoa, extra: S.extras.awning },
     { id: "studio", x: 1130, y: 240, w: 220, d: 110, h: 56, roof: "#5FBDB3", roofLight: C.tiffany, wall: C.butterLight, extra: S.extras.studio },
-    { id: "market", x: 1180, y: 700, w: 230, d: 110, h: 58, roof: C.greenMid, roofLight: C.greenLight, extra: S.extras.market },
+    { id: "records", x: 1455, y: 690, w: 170, d: 92, h: 50, roof: C.brownDark, roofLight: C.brown, wall: C.butterLight, extra: S.extras.records, chimney: false },
+    { id: "market", x: 1110, y: 700, w: 230, d: 110, h: 58, roof: C.greenMid, roofLight: C.greenLight, extra: S.extras.market },
     { id: "darkroom", x: 250, y: 700, w: 200, d: 104, h: 54, roof: C.green, roofLight: C.greenMid, extra: S.extras.lens, chimney: false },
     { id: "post", x: 510, y: 760, w: 170, d: 96, h: 50, roof: C.cocoa, roofLight: C.tan, extra: S.extras.post }
   ];

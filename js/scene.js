@@ -4,12 +4,12 @@
   const NS = "http://www.w3.org/2000/svg";
 
   const C = {
-    butter: "#F4DF9C", butterLight: "#FAEDC0", butterDeep: "#E6C463",
-    sand: "#EEDCAF", sandEdge: "#D2B47C", cream: "#FBF3DC",
-    brown: "#6B4426", brownDark: "#3E2716", cocoa: "#8A5A35", tan: "#B98955", brick: "#B8714A",
-    green: "#1F4A36", greenMid: "#2F5D43", greenLight: "#4E7B50", sage: "#8FAE6B",
-    lawn: "#DCD283", lawnDeep: "#C4C46F",
-    tiffany: "#81D8D0", aqua: "#5FC7BE", glass: "#A8E3DA"
+    butter: "#DFED9D", butterLight: "#F1F8D2", butterDeep: "#C6D966",
+    sand: "#E8F2BE", sandEdge: "#B8CC5A", cream: "#F7FBE6",
+    brown: "#4A5A2A", brownDark: "#254327", cocoa: "#6E7A35", tan: "#E8B4C8", brick: "#F0A8C4",
+    green: "#2E3B1E", greenMid: "#3C5A2E", greenLight: "#6E8F3C", sage: "#A9C45A",
+    lawn: "#D3E58A", lawnDeep: "#BDD46A",
+    tiffany: "#A3F0FF", aqua: "#7FD9EA", glass: "#C7EBF8"
   };
 
   function el(tag, attrs, parent) {
@@ -43,11 +43,11 @@
         <stop offset="1" stop-color="#FFF1C4" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="vignette" cx=".5" cy=".5" r=".72">
-        <stop offset=".62" stop-color="#3E2716" stop-opacity="0"/>
-        <stop offset="1" stop-color="#3E2716" stop-opacity=".32"/>
+        <stop offset=".62" stop-color="#254327" stop-opacity="0"/>
+        <stop offset="1" stop-color="#254327" stop-opacity=".32"/>
       </radialGradient>
       <radialGradient id="pondG" cx=".4" cy=".35" r=".7">
-        <stop offset="0" stop-color="#BDEDE6"/><stop offset=".6" stop-color="#81D8D0"/><stop offset="1" stop-color="#5FC7BE"/>
+        <stop offset="0" stop-color="#BDEDE6"/><stop offset=".6" stop-color="#A3F0FF"/><stop offset="1" stop-color="#7FD9EA"/>
       </radialGradient>
       <pattern id="awning" width="22" height="10" patternUnits="userSpaceOnUse">
         <rect width="11" height="10" fill="${C.cream}"/><rect x="11" width="11" height="10" fill="${C.cocoa}"/>
@@ -208,7 +208,7 @@
       // books stacked in the window
       [-1, 1].forEach((s) => {
         const bx = b.x + s * 62 - 10;
-        ["#6B4426", "#1F4A36", "#E6C463", "#81D8D0"].forEach((c, i) => el("rect", { x: bx + i * 5, y: b.fy + b.h * .44 - (i % 2) * 3, width: 4, height: 10 + (i % 2) * 3, fill: c }, g));
+        ["#4A5A2A", "#2E3B1E", "#C6D966", "#A3F0FF"].forEach((c, i) => el("rect", { x: bx + i * 5, y: b.fy + b.h * .44 - (i % 2) * 3, width: 4, height: 10 + (i % 2) * 3, fill: c }, g));
       });
       // hanging sign
       el("rect", { x: b.x - 34, y: b.y0 + b.d * .58, width: 68, height: 18, rx: 3, fill: C.cream, stroke: C.brownDark, "stroke-width": 1.2 }, g);
@@ -244,6 +244,21 @@
       el("circle", { cx: cx - 4, cy: cy - 4, r: 4, fill: "#E9FBF7" }, g);
       // red-ish darkroom bulb as warm amber
       el("circle", { cx: b.x + 30, cy: b.fy + 10, r: 5, fill: C.butterDeep, class: "bulb" }, g);
+    },
+    records(g, b) {
+      // a big vinyl laid on the roof + a music-note sign
+      const cx = b.x - b.w * .18, cy = b.y0 + b.d * .42, r = b.d * .34;
+      el("circle", { cx: cx + 4, cy: cy + 5, r, fill: C.brownDark, opacity: .3 }, g);
+      el("circle", { cx, cy, r, fill: "#1b1714" }, g);
+      for (let i = 1; i < 4; i++) el("circle", { cx, cy, r: r * (.45 + i * .15), fill: "none", stroke: "#3a332d", "stroke-width": 1 }, g);
+      el("circle", { cx, cy, r: r * .34, fill: C.butterDeep }, g);
+      el("circle", { cx, cy, r: 2.5, fill: C.brownDark }, g);
+      el("path", { d: `M${cx - r * .7} ${cy - r * .5} a${r * .9} ${r * .9} 0 0 1 ${r * .6} -${r * .35}`, stroke: "#fff", "stroke-opacity": .35, "stroke-width": 2, fill: "none" }, g);
+      const nx = b.x + b.w * .24, ny = b.y0 + b.d * .3;
+      el("rect", { x: nx - 18, y: ny - 14, width: 36, height: 30, rx: 4, fill: C.tiffany, stroke: C.brownDark, "stroke-width": 1.2 }, g);
+      el("path", { d: `M${nx - 4} ${ny + 8} v-14 l10 -3 v14`, stroke: C.brownDark, "stroke-width": 2, fill: "none" }, g);
+      el("circle", { cx: nx - 6, cy: ny + 8, r: 3, fill: C.brownDark }, g);
+      el("circle", { cx: nx + 4, cy: ny + 5, r: 3, fill: C.brownDark }, g);
     },
     post(g, b) {
       const mx = b.x + b.w * .5 + 26, my = b.fy + b.h - 4;

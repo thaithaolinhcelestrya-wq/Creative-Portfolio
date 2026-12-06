@@ -1,18 +1,18 @@
 :root {
-  --butter: #F4DF9C;
-  --butter-light: #FAEDC0;
-  --butter-deep: #E6C463;
-  --cream: #FBF3DC;
-  --paper: #FCF5E2;
-  --brown: #6B4426;
-  --cocoa: #8A5A35;
-  --brown-dark: #3E2716;
-  --ink: #2A1A0E;
-  --green: #1F4A36;
-  --green-mid: #2F5D43;
-  --sage: #8FAE6B;
-  --tiffany: #81D8D0;
-  --aqua: #5FC7BE;
+  --butter: #DFED9D;
+  --butter-light: #F1F8D2;
+  --butter-deep: #C6D966;
+  --cream: #F7FBE6;
+  --paper: #F7FBE6;
+  --brown: #4A5A2A;
+  --cocoa: #6E7A35;
+  --brown-dark: #254327;
+  --ink: #1E2A17;
+  --green: #2E3B1E;
+  --green-mid: #3C5A2E;
+  --sage: #A9C45A;
+  --tiffany: #A3F0FF;
+  --aqua: #7FD9EA;
 
   --serif: "Fraunces", Georgia, serif;
   --sans: "DM Sans", system-ui, -apple-system, sans-serif;

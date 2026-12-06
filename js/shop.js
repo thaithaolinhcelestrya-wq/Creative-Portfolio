@@ -11,11 +11,11 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const SPEED = { wall: .35, back: 1, front: 1.9 };
-  const DWELL = .45;                      // share of each scroll segment the camera rests at a book
-  const BACK_COLORS = ["#8A5A35", "#6B4426", "#A9744A", "#E6C463", "#F1D98C", "#2F5D43", "#4E7B50", "#7E9C61", "#81D8D0", "#5FBDB3", "#EBDDBB", "#7A3B26", "#C98A52", "#1F4A36"];
-  const FRONT_COLORS = ["#5a3820", "#3E2716", "#4a2d18", "#2a3a2c", "#6B4426", "#3a2a1a", "#2F4A3E"];
-  const COVER = { butter: "#E6C463", green: "#1F4A36", tiffany: "#81D8D0", brown: "#6B4426", cream: "#FBF3DC" };
-  const INK = { butter: "#3E2716", green: "#F4DF9C", tiffany: "#1F4A36", brown: "#FAEDC0", cream: "#3E2716" };
+  const DWELL = .5;                      // share of each scroll segment the camera rests at a book
+  const BACK_COLORS = ["#2E3B1E", "#254327", "#1E2A17", "#3B2A1C", "#2A1D14", "#4A3A24", "#5E6B2E", "#6E7A35", "#4B2E36", "#6B4A52", "#1F3326", "#3A4A2A", "#56442C", "#202818"];
+  const FRONT_COLORS = ["#1a1410", "#14110c", "#1e1a12", "#151c12", "#221a14", "#18140f", "#121810"];
+  const COVER = { butter: "#3E4A1E", green: "#254327", tiffany: "#2E3B1E", brown: "#3B2A1C", cream: "#4B2E36" };
+  const INK = { butter: "#DFED9D", green: "#C6D966", tiffany: "#FFE2EE", brown: "#DFED9D", cream: "#FFE2EE" };
 
   let vw, vh, spacing, segLen, stops = [], feats = [];
 
@@ -64,21 +64,21 @@
       const r = rand();
       if (r < .03) { x += 30 + rand() * 50; continue; }
       if (r < .03 + (decorRate || 0)) { x += decor(parent, x, base, rand, colors, rowH); continue; }
-      const w = (rowH * (.07 + rand() * .09)) | 0;
+      const w = (rowH * (.1 + rand() * .08)) | 0;
       const h = minH + rand() * (maxH - minH);
       const lean = rand() < .05 ? (rand() < .5 ? -1 : 1) * (7 + rand() * 9) : 0;
       book(parent, x, base, w, h, colors[(rand() * colors.length) | 0], rand, { lean });
-      x += w + (lean ? 12 : 1);
+      x += w + (lean ? 16 : 3 + rand() * 6) + (rand() < .14 ? 40 + rand() * 60 : 0);
     }
   }
 
   function build() {
     vw = innerWidth; vh = innerHeight;
-    spacing = Math.max(720, vw * .92);
+    spacing = Math.max(820, vw * 1.05);
     stops = [0];
     chapters.forEach((c, i) => stops.push(spacing * (i + 1)));
     const travel = stops[stops.length - 1];
-    segLen = Math.max(650, vh * 1.1);
+    segLen = Math.max(1200, vh * 2);
     track.style.height = (segLen * (stops.length - 1) + segLen * .7 + vh) + "px";
 
     wall.innerHTML = ""; back.innerHTML = ""; front.innerHTML = "";
@@ -98,11 +98,11 @@
 
     // --- back shelf
     const rb = rng(21);
-    const rowH = vh * .235;
-    const rows = [.33, .57, .81].map((p) => p * vh);
+    const rowH = vh * .34;
+    const rows = [.42, .8].map((p) => p * vh);
     const bw = travel + vw + 400;
     feats = [];
-    const featW = Math.max(44, vh * .065), featH = rowH * .92;
+    const featW = Math.max(60, vh * .085), featH = rowH * .9;
     const avoid = chapters.map((c, i) => {
       const fx = stops[i + 1] + vw / 2 - featW / 2;
       return [fx - 14, fx + featW + 14, fx];
@@ -114,11 +114,11 @@
     div("upright", `left:${vw * .02}px`, back);
     rows.forEach((base, ri) => {
       div("plank", `top:${base}px`, back);
-      fillRow(back, -40, bw, base, rowH * .62, rowH * .9, BACK_COLORS, rb, ri === 1 ? avoid : null, rowH, .025);
+      fillRow(back, -40, bw, base, rowH * .62, rowH * .9, BACK_COLORS, rb, ri === 0 ? avoid : null, rowH, .03);
     });
     chapters.forEach((c, i) => {
       const fx = avoid[i][2];
-      const f = div("feat c-" + c.color, `left:${fx}px;top:${rows[1] - featH}px;width:${featW}px;height:${featH}px;background:${COVER[c.color]};color:${INK[c.color]}`, back);
+      const f = div("feat c-" + c.color, `left:${fx}px;top:${rows[0] - featH}px;width:${featW}px;height:${featH}px;background:${COVER[c.color]};color:${INK[c.color]}`, back);
       const sp = document.createElement("span"); sp.textContent = c.spine; f.appendChild(sp);
       feats.push(f);
     });
@@ -159,7 +159,10 @@
       <div class="c-n">Vol. ${String(k + 1).padStart(2, "0")} · ${c.spine}</div>
       <h2 class="c-t">${c.cover}</h2>
       <div class="c-m"><span>${S.name}<br>${S.alias} press</span><span class="seal">TL</span></div>`;
-    leftEl.innerHTML = c.left;
+    const snap = c.photo
+      ? `<figure class="snap"><img src="${c.photo}" alt="${S.name}"></figure>`
+      : `<figure class="snap empty"><span>photo<br>coming soon</span></figure>`;
+    leftEl.innerHTML = snap + c.left;
     rightEl.innerHTML = `<div class="mobile-left">${c.left}</div>${c.right}`;
     folioL.textContent = String(k * 2 + 1).padStart(3, "0");
     folioR.textContent = String(k * 2 + 2).padStart(3, "0");
@@ -171,6 +174,15 @@
       t.innerHTML = (S.tools || []).map((x) => `<span>${x}</span>`).join("");
       if (S.tools && S.tools.length) t.insertAdjacentHTML("beforebegin", "<h3>Tools</h3>");
     });
+    root.querySelectorAll("[data-tiktok]").forEach((t) => {
+      const tk = S.socials.find((s) => s.label === "TikTok");
+      if (!tk || root !== tome) return;
+      const u = tk.handle.replace("@", "");
+      t.innerHTML = `<blockquote class="tiktok-embed" cite="${tk.url}" data-unique-id="${u}" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0"><section><a target="_blank" rel="noopener" href="${tk.url}">${tk.handle} on TikTok</a></section></blockquote>`;
+      const old = document.getElementById("tiktok-js"); if (old) old.remove();
+      const s = document.createElement("script"); s.id = "tiktok-js"; s.async = true; s.src = "https://www.tiktok.com/embed.js";
+      document.body.appendChild(s);
+    });
     root.querySelectorAll("[data-contact]").forEach((t) => {
       t.innerHTML = `<a href="mailto:${S.email}"><small>Email</small><span>${S.email}</span></a>` +
         S.socials.map((s) => `<a href="${s.url}" target="_blank" rel="noopener"><small>${s.label}</small><span>${s.handle}</span></a>`).join("");
@@ -178,7 +190,7 @@
   }
 
   let openK = -1, token = 0;
-  const T_OPEN = reduce ? 0 : 450, T_CLOSE = reduce ? 0 : 560, T_HIDE = reduce ? 0 : 380;
+  const T_OPEN = reduce ? 0 : 900, T_CLOSE = reduce ? 0 : 1500, T_HIDE = reduce ? 0 : 700;
 
   function setBook(k) {
     if (k === openK) return;

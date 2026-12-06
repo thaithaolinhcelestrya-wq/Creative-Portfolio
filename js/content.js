@@ -11,7 +11,7 @@ window.SITE = {
   email: "thaithaolinh666@gmail.com",
   socials: [
     { label: "Instagram", handle: "@celestrya_ceik", url: "https://www.instagram.com/celestrya_ceik" },
-    { label: "TikTok", handle: "@celestrya_ceik", url: "https://www.tiktok.com/@celestrya_ceik" }
+    { label: "TikTok", handle: "@celstryabuttom", url: "https://www.tiktok.com/@celstryabuttom" }
   ],
 
   /* Software / tools you use. Leave empty to hide the line in the Toolkit book.
@@ -23,8 +23,9 @@ window.SITE = {
     bookshop: { n: "01", name: "The Bookshop", label: "About me", href: "about.html" },
     studio:   { n: "02", name: "Studio Street", label: "Projects & Design", href: "work.html?d=projects" },
     market:   { n: "03", name: "Market Square", label: "Branding & Business", href: "work.html?d=branding" },
-    darkroom: { n: "04", name: "Darkroom Lane", label: "Photo & Video", href: "work.html?d=lens" },
-    post:     { n: "05", name: "Post Office", label: "Contact", href: "about.html#contact" }
+    darkroom: { n: "04", name: "Darkroom Lane", label: "Personal", href: "work.html?d=lens" },
+    post:     { n: "05", name: "Post Office", label: "Contact", href: "about.html#contact" },
+    records:  { n: "06", name: "The Record Room", label: "All work", href: "records.html" }
   },
 
   /* ---------- Books in the bookshop (About page) ----------
@@ -32,11 +33,11 @@ window.SITE = {
      left  = left page (inside of the cover), right = right page.  */
   chapters: [
     {
-      id: "hello", spine: "Hello", cover: "Hello, I'm Linh", color: "butter",
+      id: "hello", spine: "Hello", cover: "Hello, I'm Linh", color: "butter", photo: "assets/work/ngan-ban-1.jpg",
       left: `
-        <p class="kicker">Chapter 01 · Who</p>
+        <p class="kicker">Chapter 01 Â· Who</p>
         <h2>Thái Thảo Linh</h2>
-        <p class="aka">a.k.a. <em>CelinnK</em> · Hanoi, Vietnam</p>
+        <p class="aka">a.k.a. <em>CelinnK</em> Â· Hanoi, Vietnam</p>
         <ul class="roles"><li>Designer</li><li>Photographer</li><li>Videographer</li><li>Painter</li></ul>`,
       right: `
         <p class="lede">I make things people feel — and I make sure they actually get made.</p>
@@ -47,9 +48,9 @@ window.SITE = {
         The structure behind it comes from practice: brand guides, production runs, timelines and numbers.</p>`
     },
     {
-      id: "dream", spine: "The Dream", cover: "Art that does business", color: "green",
+      id: "dream", spine: "The Dream", cover: "Art that does business", color: "green", photo: "assets/canva/f9b7311060343336eed94568001b373d.jpg",
       left: `
-        <p class="kicker">Chapter 02 · Why</p>
+        <p class="kicker">Chapter 02 Â· Why</p>
         <h2>Art that does business.</h2>
         <blockquote>"To show the world what the Vietnamese generation is capable of — and to be part of it."</blockquote>`,
       right: `
@@ -61,9 +62,9 @@ window.SITE = {
         brands and campaigns — work that is beautiful <em>and</em> works.</p>`
     },
     {
-      id: "notes", spine: "Field Notes", cover: "Field notes", color: "tiffany",
+      id: "notes", spine: "Field Notes", cover: "Field notes", color: "tiffany", photo: "assets/work/ceibonk-0.jpg",
       left: `
-        <p class="kicker">Chapter 03 · Experience</p>
+        <p class="kicker">Chapter 03 Â· Experience</p>
         <h2>Field notes.</h2>
         <p>Roles I've held — every one of them hands-on, from first sketch to show night.</p>
         <p class="hint">Visit the houses on the map for the full stories.</p>`,
@@ -74,13 +75,13 @@ window.SITE = {
           <dt>Media Team</dt><dd><b>Marie Curie Dance Club</b> — invitations and stage visuals for the musical <i>Ngõ</i>.</dd>
           <dt>Founder</dt><dd><b>Ceibonk</b> — secondhand closet sourcing quality clothes from households.</dd>
           <dt>Illustrator</dt><dd><b>Aluisio</b> — art for equality; 3rd prize, Aecesco competition.</dd>
-          <dt>Content creator</dt><dd><b>@celestrya_ceik</b> — 13.2k followers on TikTok.</dd>
+          <dt>Content creator</dt><dd><b>@celstryabuttom</b> — 23k followers on TikTok.</dd>
         </dl>`
     },
     {
       id: "toolkit", spine: "Toolkit", cover: "Creative, but technical", color: "brown",
       left: `
-        <p class="kicker">Chapter 04 · Skills</p>
+        <p class="kicker">Chapter 04 Â· Skills</p>
         <h2>Creative, but technical.</h2>
         <p>Half of the job is the idea. The other half is the system that ships it on time, on budget and on brand.</p>
         <h3>I make</h3>
@@ -100,12 +101,12 @@ window.SITE = {
     {
       id: "numbers", spine: "Numbers", cover: "By the numbers", color: "butter",
       left: `
-        <p class="kicker">Chapter 05 · Proof</p>
+        <p class="kicker">Chapter 05 Â· Proof</p>
         <h2>By the numbers.</h2>
         <div class="stats">
           <div><b>7+</b><span>projects led or co-led</span></div>
           <div><b>41.4k</b><span>followers across projects</span></div>
-          <div><b>~14k</b><span>personal followers</span></div>
+          <div><b>23k</b><span>TikTok followers</span></div>
           <div><b>616k</b><span>likes on TikTok</span></div>
         </div>`,
       right: `
@@ -119,107 +120,84 @@ window.SITE = {
         </ul>`
     },
     {
-      id: "contact", spine: "Say hi", cover: "Let's make something", color: "green",
+      id: "contact", spine: "Say hi", cover: "Let's make something", color: "green", photo: "assets/canva/5423ab874a3029bd3899404308e75c35.jpg",
       left: `
-        <p class="kicker">Chapter 06 · Contact</p>
+        <p class="kicker">Chapter 06 Â· Contact</p>
         <h2>Let's make something.</h2>
-        <p>Open to design, illustration, photo/video and creative-strategy work — and to good conversations.</p>`,
+        <p>Open to design, illustration, photo/video and creative-strategy work — and to good conversations.</p>
+        <div class="tiktok" data-tiktok></div>`,
       right: `
         <div class="contact" data-contact></div>
         <p class="signoff">Thank you for walking the aisle with me. Take care of yourself, and may beautiful things find their way to you today.</p>
-        <a class="btn" href="index.html" data-go>← Back to the neighborhood</a>`
+        <a class="btn" href="index.html" data-go>â† Back to the neighborhood</a>`
     }
   ],
 
   /* ---------- Work districts (work.html?d=...) ---------- */
   districts: {
     projects: {
-      n: "02", name: "Studio Street", sub: "Projects & Design", ground: "#F2DB93", accent: "#81D8D0",
+      n: "02", name: "Studio Street", sub: "Projects & Design", ground: "#DFED9D", accent: "#A3F0FF",
       intro: "Community projects where I led the design — identities, mascots, exhibitions, merch and stage visuals. Tap a building.",
       spots: [
         {
           id: "du-huy", title: "Du Huy — The Art of Connection", role: "Co-founder · Art Director", year: "2024–25",
-          image: "assets/work/du-huy.jpg",
-          blurb: "A youth project reviving Vietnamese folk painting and connecting people across backgrounds through it. I built the visual system from zero — typefaces, a yellow-green-pink palette and a brand guide the whole team could follow — and designed Thanh Long, a lotus-dragon mascot rooted in Vietnamese symbolism.",
-          facts: ["“Pieces of Tradition” exhibition at 22 Hàng Buồm Culture & Arts Center", "10,000,000 VND raised across 2 art events", "Merch sold out at Culture Day — 60 totes, 60 keychain sets, hand-cut sticker sets", "“Tale of Kiều” tarot collaboration with Latubute Tarot"],
+          image: "assets/work/du-huy-0.jpg",
+          gallery: ["assets/work/du-huy-0.jpg", "assets/work/du-huy-1.jpg", "assets/work/du-huy-2.jpg", "assets/work/du-huy-3.jpg", "assets/work/du-huy-4.jpg", "assets/work/du-huy-5.png", "assets/work/du-huy-6.jpg"],
+          blurb: "Reviving Vietnamese folk painting. I built the brand from zero and designed the lotus-dragon mascot, Thanh Long.",
+          facts: ["Exhibition at 22 Hàng Buồm", "10M VND raised", "Merch sold out"],
           tags: ["Brand identity", "Mascot", "Exhibition", "Merch"]
         },
         {
           id: "ngo", title: "Ngõ — The Lane", role: "Media team · Marie Curie Dance Club",
-          image: "assets/work/ngo.jpg",
-          blurb: "A dance-theatre piece about three generations of a Vietnamese family living side by side but speaking different languages. I designed invitation passes — each one the home of a character — and built moving visuals for a large stage for the first time.",
-          facts: ["700+ hand-crafted invitation passes in 2 months", "Animated stage visuals synced to the story", "Full event cycle, from concept to show night"],
+          image: "assets/work/ngo-0.jpg",
+          gallery: ["assets/work/ngo-0.jpg", "assets/work/ngo-1.jpg"],
+          blurb: "A dance-theatre piece about three generations of one family. I designed the invitation passes and the stage visuals.",
+          facts: ["700+ handmade passes", "Stage visuals"],
           tags: ["Print", "Stage visuals", "Event"]
         },
         {
           id: "ngan-ban", title: "Ngăn Bàn — Season 4", role: "Head of Design", year: "2024",
-          image: "assets/work/ngan-ban.jpg",
-          blurb: "A student project for health through sport. In a crowded field, I gave it a silhouette nobody else had: a mantis mascot — small, fast, flexible — and a bold neon green-yellow palette that defined the project's most successful season.",
-          facts: ["22k followers", "Phá-Cinate race-and-puzzle event, covered by 7 newspapers — run through Typhoon Yagi", "Balling Jam: 44 basketball teams from across Hanoi", "105 members · 60+ runners"],
+          image: "assets/work/ngan-ban-1.jpg",
+          gallery: ["assets/work/ngan-ban-1.jpg", "assets/work/ngan-ban-0.jpg", "assets/work/ngan-ban-2.jpg"],
+          blurb: "A student sport & health project. I gave it a mantis mascot and a bold neon palette for its biggest season.",
+          facts: ["22k followers", "7 newspapers", "44 basketball teams"],
           tags: ["Mascot", "Visual identity", "Campaign", "Events"]
         },
         {
           id: "aluisio", title: "Aluisio", role: "Illustrator",
-          image: "assets/work/aluisio.jpg",
-          blurb: "A community project for equality and education. My series draws on the global marriage-equality movement; one piece — a coming-out story told as a door opening into light, carried up by stars — won 3rd prize at the Aecesco competition.",
-          facts: ["3rd prize — Aecesco art competition"],
+          image: "assets/work/aluisio-0.jpg",
+          gallery: ["assets/work/aluisio-0.jpg"],
+          blurb: "Illustrations for equality and education, inspired by the marriage-equality movement.",
+          facts: ["3rd prize · Aecesco"],
           tags: ["Illustration", "Advocacy"]
         }
       ]
     },
     branding: {
-      n: "03", name: "Market Square", sub: "Branding & Business", ground: "#F4DF9C", accent: "#E6C463",
+      n: "03", name: "Market Square", sub: "Branding & Business", ground: "#DFED9D", accent: "#C6D966",
       intro: "Where art meets a business model — a brand I started and a strategy I wrote. Tap a stall.",
       spots: [
         {
           id: "ceibonk", title: "Ceibonk — secondhand closet", role: "Founder",
-          image: "assets/work/ceibonk.jpg",
-          blurb: "A secondhand fashion brand that sources quality clothing from middle-class households — pieces given away because of size or lifestyle, not wear. Every item is measured, checked and documented honestly for both donor and buyer, with care instructions and a styling tip.",
-          facts: ["Fashion produces ~92M tons of textile waste a year; only ~12% is recycled", "Household sourcing = a steady, well-kept supply", "Bilingual brochures (VN / EN)"],
+          image: "assets/work/ceibonk-0.jpg",
+          gallery: ["assets/work/ceibonk-0.jpg", "assets/work/ceibonk-1.jpg", "assets/work/ceibonk-2.jpg"],
+          blurb: "A secondhand closet sourcing quality clothes from households, every item checked and documented honestly.",
+          facts: ["Household sourcing", "Every item checked", "VN / EN brochures"],
           tags: ["Brand", "Business model", "Sustainability"]
-        },
-        {
-          id: "vinuni", title: "Variegating VinUni", role: "Brand strategy proposal",
-          image: "assets/work/vinuni.jpg",
-          blurb: "A step-by-step marketing strategy for VinUniversity: tackling the “school for the rich” perception, building a lifestyle-led brand, a two-phase student community programme, and a short-film storyboard about students drowned in scores.",
-          facts: ["Perception & competitor analysis", "Marketing Club → Tutor Club programme", "Short-film storyboard", "Organic “dream school” content series"],
-          tags: ["Strategy", "Research", "Storyboard"]
         }
       ]
     },
     lens: {
-      n: "04", name: "Darkroom Lane", sub: "Photography & Videography", ground: "#EFD995", accent: "#5FC7BE",
-      intro: "Portraits, editorial, travel and short-form video. Tap a house to look inside.",
+      n: "04", name: "Darkroom Lane", sub: "Personal — photo, video & art", ground: "#E3F0A6", accent: "#7FD9EA",
+      intro: "My own work: portraits, travel, painting, video and my TikTok channel. Tap a house to look inside.",
       spots: [
         {
-          id: "portraits", title: "Portraits", role: "Photographer",
-          image: "assets/work/portraits.jpg",
-          blurb: "Free-writing portrait series — The Minie Collection and The Vietnamese Collection, the latter shot in traditional clothing at Việt Phủ Thành Chương.",
-          facts: [], tags: ["Portrait", "Styling"]
-        },
-        {
-          id: "yearbook", title: "12E1 Yearbook", role: "Lead · yearbook design team", year: "2024",
-          image: "assets/work/yearbook.jpg",
-          blurb: "Class yearbook for 12E1, Marie Curie — concept, shoot and layout — plus three years running the class Instagram and recap films.",
-          facts: ["120+ posts", "2 summary videos"], tags: ["Editorial", "Photo", "Video"]
-        },
-        {
-          id: "travel", title: "Travel — China & Japan", role: "Personal",
-          image: "assets/work/travel.jpg",
-          blurb: "Personal travel photography — streets, light and small moments.",
-          facts: [], tags: ["Travel", "Street"]
-        },
-        {
-          id: "makxim", title: "Makxim", role: "Product research & promotion",
-          image: "assets/work/makxim.jpg",
-          blurb: "Product research and a promotional video campaign for Makxim.",
-          facts: [], tags: ["Campaign", "Video"]
-        },
-        {
-          id: "tiktok", title: "@celestrya_ceik", role: "Content creator",
-          image: "assets/work/tiktok.jpg",
-          blurb: "Make-up, photography, books and healing-journey videos.",
-          facts: ["13.2k followers", "616.1k likes"], tags: ["Short-form", "Community"]
+          id: "personal", title: "Personal", role: "Photographer · painter · content creator",
+          image: "assets/work/portraits-1.jpg",
+          gallery: ["assets/work/portraits-1.jpg", "assets/work/portraits-2.jpg", "assets/work/aluisio-0.jpg"],
+          blurb: "Portraits, travel, painting, product video and my TikTok channel.",
+          facts: ["Portraits", "China & Japan", "Makxim video", "TikTok · 23k followers"],
+          tags: ["Portrait", "Travel", "Painting", "Video", "TikTok"]
         }
       ]
     }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Record Room — All work · Thái Thảo Linh</title>
+  <meta name="description" content="Every project by Thái Thảo Linh (CelinnK), pressed on glass vinyl. Flip through the crate and play one.">
+  <meta name="theme-color" content="#DFED9D">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Ole&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/records.css">
+</head>
+<body class="page-records">
+  <div class="fade" aria-hidden="true"></div>
+  <div class="glows" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+
+  <a href="index.html" class="back mono" data-go>← Neighborhood</a>
+  <h1 class="script title">The Record Room</h1>
+
+  <main class="fit" id="fit">
+    <div class="panel" id="panel">
+      <!-- left: vertical crate of album covers -->
+      <section class="crate" id="crate" aria-label="Albums — one per project. Scroll to browse."></section>
+
+      <!-- right: the turntable -->
+      <div class="deck" id="deck">
+        <div class="platter">
+          <div class="strobe"></div>
+          <div class="mat"></div>
+          <button type="button" class="flight" id="flight" aria-label="Open this record's work">
+            <img class="spin" src="assets/figma/disc.svg" alt="">
+            <span class="face">
+              <span class="t script" id="discTitle"></span>
+              <span class="d" id="discLine"></span>
+              <span class="hint mono">tap the record ↗</span>
+            </span>
+          </button>
+          <div class="spindle"></div>
+        </div>
+        <svg class="arm" id="arm" viewBox="0 0 120 360" aria-hidden="true">
+          <circle cx="60" cy="46" r="34" fill="#F7FBE6" stroke="#fff" stroke-width="3"/>
+          <circle cx="60" cy="46" r="20" fill="#2E3B1E"/>
+          <circle cx="60" cy="46" r="8" fill="#C6D966"/>
+          <path d="M60 46 L60 280 L36 330" stroke="#F7FBE6" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <rect x="20" y="318" width="34" height="26" rx="6" fill="#2E3B1E" transform="rotate(30 37 331)"/>
+        </svg>
+        <button type="button" class="startstop mono" id="startstop">start · stop</button>
+        <div class="pitch" aria-hidden="true"><span id="knob"></span></div>
+      </div>
+
+      <!-- bottom: three pill buttons (filters) -->
+      <nav class="pills" id="pills" aria-label="Filter albums"></nav>
+    </div>
+  </main>
+
+  <!-- pop-up with the works -->
+  <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle" hidden>
+    <div class="pop-card">
+      <button type="button" class="x" id="popClose" aria-label="Close">×</button>
+      <div id="popBody"></div>
+    </div>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/layouts.js"></script>
+  <script src="js/records.js"></script>
+</body>
+</html>
