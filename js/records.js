@@ -16,10 +16,11 @@
   /* ---------- fit the fixed design canvas to the window ---------- */
   let K = 1;
   function fit() {
-    // fill the screen, leaving an even margin on every side just wide enough to clear the "← Neighborhood" link
-    const back = document.querySelector(".back");
-    const m = back ? back.getBoundingClientRect().bottom + 10 : 64;
+    // fill the screen almost to the edges; on wide screens the panel stretches sideways
+    const m = 14;
     K = Math.min((innerWidth - 2 * m) / 1200, (innerHeight - 2 * m) / 740);
+    const fw = Math.max(1200, Math.min(1500, (innerWidth - 2 * m) / K));
+    document.documentElement.style.setProperty("--fw", fw + "px");
     document.documentElement.style.setProperty("--k", K);
   }
   fit();
@@ -78,7 +79,8 @@
   STRAYS.forEach(([layer, x, y, s, tx, rz, v, d]) => {
     const w = document.createElement("span");
     w.className = "stray";
-    w.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;--tx:${tx}deg;--rz:${rz}deg;animation-delay:-${d}s`;
+    // right-hand records stay pinned to the right edge when the panel widens
+    w.style.cssText = `${x > 600 ? `right:${1200 - x - s}px` : `left:${x}px`};top:${y}px;width:${s}px;height:${s}px;--tx:${tx}deg;--rz:${rz}deg;animation-delay:-${d}s`;
     w.innerHTML = `<span class="vinyl ${v}">${discInner(v)}</span>`;
     $(layer === "back" ? "#straysBack" : "#straysFront").appendChild(w);
   });

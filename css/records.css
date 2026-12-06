@@ -30,7 +30,7 @@
 
 
 /* ---------- design canvas, scaled to the window ---------- */
-.fit { position: fixed; left: 50%; top: 50%; width: 1200px; height: 740px;
+.fit { position: fixed; left: 50%; top: 50%; width: var(--fw, 1200px); height: 740px;
   transform: translate(-50%, -50%) scale(var(--k)); }
 .panel {
   position: absolute; inset: 0; border-radius: 48px;
@@ -154,7 +154,7 @@
 @keyframes drift { 50% { translate: 0 -14px; } }
 
 /* ---------- left: vertical crate ---------- */
-.crate { position: absolute; left: 20px; top: 10px; width: 420px; height: 590px; }
+.crate { position: absolute; left: calc((var(--fw, 1200px) - 1200px) / 2 + 20px); top: 10px; width: 420px; height: 590px; }
 .album {
   position: absolute; left: 10px; top: 195px; width: 200px; height: 200px;
   padding: 0; border: 0; background: none; cursor: pointer;
@@ -191,7 +191,7 @@
 
 /* ---------- right: the turntable ---------- */
 .deck {
-  position: absolute; left: 448px; top: 34px; width: 720px; height: 560px;
+  position: absolute; right: 32px; top: 34px; width: 720px; height: 560px;
   border-radius: 40px; background: var(--lime);
   box-shadow: 0 4px 51px rgba(1,86,90,.25), inset 0 -10px 30px rgba(37,67,39,.25), inset 0 6px 18px rgba(255,255,255,.45);
   --spin: 2.4s;
