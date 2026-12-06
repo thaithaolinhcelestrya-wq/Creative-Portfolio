@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Thái Thảo Linh</title>
+  <meta name="description" content="Selected work by Thái Thảo Linh (CelinnK): design projects, branding, photography and video.">
+  <meta name="theme-color" content="#F4DF9C">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/work.css">
+</head>
+<body class="page-work">
+  <div class="fade" aria-hidden="true"></div>
+
+  <header class="hud-top">
+    <div class="brand card district">
+      <a href="index.html" class="back mono" data-go>← Neighborhood</a>
+      <p class="mono" id="dSheet"></p>
+      <h1 id="dName"></h1>
+      <p class="tag" id="dSub"></p>
+    </div>
+  </header>
+
+  <main class="map-wrap" id="mapWrap">
+    <svg id="map" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="group"></svg>
+  </main>
+
+  <aside class="panel card" id="panel" aria-live="polite"></aside>
+  <div class="tip" id="tip" aria-hidden="true"></div>
+
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/work.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Bookshop — About Thái Thảo Linh</title>
+  <meta name="description" content="About Thái Thảo Linh (CelinnK): designer, illustrator, photographer and videographer from Hanoi.">
+  <meta name="theme-color" content="#120c07">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="page-shop">
+  <div class="fade" aria-hidden="true"></div>
+
+  <!-- The scene: fixed, moved by scrolling -->
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="layer wall" id="wall"></div>
+    <div class="layer back" id="back"></div>
+    <canvas class="dust" id="dust"></canvas>
+    <div class="layer front" id="front"></div>
+    <div class="intro" id="intro">
+      <p class="mono">Sheet 01 · House 01</p>
+      <h1>The Bookshop</h1>
+      <p class="sub">everything about me, shelved — scroll to wander the aisle</p>
+      <div class="scroll-cue"><span></span></div>
+    </div>
+  </div>
+
+  <!-- The book that comes off the shelf -->
+  <article class="tome" id="tome">
+    <div class="page right"><div class="pg" data-right></div><span class="folio" data-folio-r></span></div>
+    <div class="cover">
+      <div class="face front" data-cover></div>
+      <div class="face back page"><div class="pg" data-left></div><span class="folio" data-folio-l></span></div>
+    </div>
+  </article>
+
+  <header class="letterbox top">
+    <a href="index.html" class="back-link mono" data-go>← Neighborhood</a>
+    <p class="mono where" id="counter">The Bookshop · About</p>
+    <p class="mono hint">Scroll ↓</p>
+  </header>
+  <nav class="letterbox bottom" aria-label="Books on the shelf">
+    <ol id="index"></ol>
+  </nav>
+
+  <div id="track" class="track"></div>
+
+  <!-- Plain text copy of every book, for screen readers and search engines -->
+  <section class="sr-only" id="plain" aria-label="About — full text"></section>
+
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

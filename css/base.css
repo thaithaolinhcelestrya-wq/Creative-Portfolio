@@ -1,0 +1,68 @@
+:root {
+  --butter: #F4DF9C;
+  --butter-light: #FAEDC0;
+  --butter-deep: #E6C463;
+  --cream: #FBF3DC;
+  --paper: #FCF5E2;
+  --brown: #6B4426;
+  --cocoa: #8A5A35;
+  --brown-dark: #3E2716;
+  --ink: #2A1A0E;
+  --green: #1F4A36;
+  --green-mid: #2F5D43;
+  --sage: #8FAE6B;
+  --tiffany: #81D8D0;
+  --aqua: #5FC7BE;
+
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+
+  --card-shadow: 5px 5px 0 var(--brown-dark);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--butter);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+.mono {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Paper card — the "cartouche" used for titles & panels */
+.card {
+  background: var(--cream);
+  border: 1.5px solid var(--brown-dark);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Page fade transitions */
+.fade {
+  position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background: var(--butter); opacity: 1; transition: opacity .9s ease;
+}
+body.ready .fade { opacity: 0; }
+body.leaving .fade { opacity: 1; transition-duration: .55s; }
+
+:focus-visible { outline: 2px dashed var(--green); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
