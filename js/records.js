@@ -67,14 +67,9 @@
   /* loose records lying around the turntable (some behind the glass, some in front) */
   const STRAYS = [
     // [layer, left, top, size, tiltX, rotZ, variant, float-delay]
-    ["back", -150, -70, 260, 58, -18, "v-pink bloom", 0],
-    ["back", 1010, -110, 300, 62, 24, "v-lime", 1.2],
-    ["back", 1120, 420, 280, 50, -30, "v-lime bloom", 2.1],
-    ["back", -120, 520, 240, 64, 12, "v-rings", .6],
-    ["back", 560, 650, 220, 66, 40, "v-forest", 1.7],
-    ["front", 1150, -50, 150, 48, -14, "v-split", .9],
-    ["front", 1160, 610, 170, 58, 22, "v-marble bloom", 2.6],
-    ["front", 380, -60, 120, 52, 30, "v-glass", 1.4]
+    ["front", -120, -150, 340, 58, -18, "v-pink bloom", 0],
+    ["front", 930, -190, 340, 62, 24, "v-lime", 1.2],
+    ["front", 478, 600, 210, 62, -26, "v-marble bloom", 2.1]
   ];
   STRAYS.forEach(([layer, x, y, s, tx, rz, v, d]) => {
     const w = document.createElement("span");
